@@ -1,0 +1,320 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>ODS 5 — Igualdade de Gênero no Mercado de Trabalho</title>
+  <style>
+    /* ===== Reset e fonte ===== */
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html,body { height: 100%; }
+    body {
+      font-family: "Poppins", system-ui, -apple-system, "Segoe UI", Roboto, Arial;
+      color: #222;
+      background: #fff;
+      line-height: 1.5;
+      scroll-behavior: smooth;
+    }
+
+    /* ===== Header fixo (mesmas cores e estilo) ===== */
+    header {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      background: #e63946;
+      color: #fff;
+      z-index: 999;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.12);
+    }
+    .header-inner {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 18px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+    .brand { font-weight: 700; letter-spacing: 0.2px; font-size: 1.05rem; }
+
+    nav {
+      display: flex;
+      gap: 12px;
+      align-items: center;
+      flex-wrap: wrap;
+    }
+    nav a {
+      color: #fff;
+      text-decoration: none;
+      padding: 8px 10px;
+      border-radius: 8px;
+      font-weight: 600;
+      transition: background 0.18s, opacity 0.18s, transform 0.18s;
+    }
+    nav a:hover { opacity: 0.95; transform: translateY(-2px); background: rgba(255,255,255,0.05); }
+
+    /* ===== Main com espaçamento para header ===== */
+    main { max-width: 1100px; margin: 0 auto; padding: 110px 18px 60px; }
+
+    /* ===== Seções & animação ===== */
+    section {
+      margin-bottom: 48px;
+      padding: 36px 18px;
+      border-radius: 12px;
+      background: transparent;
+      opacity: 0;
+      transform: translateY(28px);
+      transition: opacity 0.7s ease, transform 0.7s ease;
+    }
+    section.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+    h1, h2 { color: #e63946; text-align: center; margin-bottom: 14px; }
+    p { margin-bottom: 12px; color: #333; }
+
+    /* ===== Cards ===== */
+    .cards {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 18px;
+      margin-top: 18px;
+    }
+    .card {
+      background: #f9f9f9;
+      padding: 18px;
+      border-radius: 12px;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.06);
+      text-align: left;
+      transition: transform 0.28s ease, box-shadow 0.28s ease;
+    }
+    .card:hover { transform: translateY(-6px); box-shadow: 0 8px 18px rgba(0,0,0,0.08); }
+    .card h3 { margin-bottom: 8px; color: #222; }
+    .card img { width: 100%; height: auto; border-radius: 8px; margin-bottom: 12px; display:block; }
+
+    /* ===== Links de vídeos ===== */
+    .links-videos {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 14px;
+      margin-top: 18px;
+      justify-items: center;
+    }
+    .links-videos a {
+      display: block;
+      width: 100%;
+      max-width: 520px;
+      text-align: left;
+      padding: 14px 16px;
+      border-radius: 10px;
+      background: linear-gradient(90deg,#e63946,#d62828);
+      color: #fff;
+      font-weight: 700;
+      text-decoration: none;
+      box-shadow: 0 6px 18px rgba(214,40,40,0.12);
+      transition: transform 0.18s ease, box-shadow 0.18s ease;
+    }
+    .links-videos a:hover { transform: translateY(-4px); box-shadow: 0 12px 28px rgba(214,40,40,0.14); }
+
+    /* ===== Recursos / links externos ===== */
+    .resources { margin-top: 14px; display: grid; gap: 10px; }
+
+    .btn {
+      display: inline-block;
+      padding: 10px 14px;
+      border-radius: 8px;
+      background: #e63946;
+      color: #fff;
+      text-decoration: none;
+      font-weight: 700;
+      transition: background 0.18s, transform 0.12s;
+    }
+    .btn:hover { background: #d62828; transform: translateY(-2px); }
+
+    /* ===== Responsividade ===== */
+    @media (max-width: 720px) {
+      .header-inner { padding: 14px 14px; }
+      nav a { padding: 6px 8px; font-size: 0.95rem; }
+      main { padding: 100px 14px 50px; }
+    }
+
+    @media (max-width: 420px) {
+      .brand { font-size: 0.97rem; }
+      .links-videos a { font-size: 0.95rem; }
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="header-inner">
+      <div class="brand">ODS 5 — Igualdade de Gênero no Trabalho</div>
+      <nav aria-label="Navegação principal">
+        <a href="#inicio">Início</a>
+        <a href="#desigualdades">Desigualdades</a>
+        <a href="#setores">Setores</a>
+        <a href="#leis">Leis</a>
+        <a href="#videos">Vídeos</a>
+        <a href="#recursos">Recursos</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <!-- INÍCIO -->
+    <section id="inicio" aria-labelledby="titulo-inicio">
+      <h2 id="titulo-inicio">O que é a ODS 5 e por que falar de mercado de trabalho?</h2>
+      <p>
+        A ODS 5 busca a igualdade de gênero e o empoderamento de todas as mulheres e meninas. No contexto do trabalho,
+        isso significa igualdade de oportunidades, remuneração justa, ausência de discriminação e proteção contra violências e assédio.
+      </p>
+      <p>
+        Este site apresenta informações, leis, dados e recursos para entender e promover a igualdade de gênero em todos os ramos profissionais.
+      </p>
+    </section>
+
+    <!-- DESIGUALDADES -->
+    <section id="desigualdades" aria-labelledby="titulo-desigualdades">
+      <h2 id="titulo-desigualdades">Principais desigualdades no mercado de trabalho</h2>
+      <div class="cards" role="list">
+        <div class="card" role="listitem">
+          <h3>Diferença salarial</h3>
+          <p>Mulheres frequentemente recebem menos que homens para funções equivalentes, refletindo discriminação estrutural e diferenças históricas de oportunidades.</p>
+        </div>
+
+        <div class="card" role="listitem">
+          <h3>Sub-representação em cargos de liderança</h3>
+          <p>Em muitas empresas e setores, mulheres ocupam menos cargos executivos e de tomada de decisão, reduzindo sua influência nas políticas internas.</p>
+        </div>
+
+        <div class="card" role="listitem">
+          <h3>Assédio e violência no ambiente de trabalho</h3>
+          <p>Assédio moral, sexual e outras formas de violência afetam a saúde, desempenho e permanência das mulheres em empregos.</p>
+        </div>
+
+        <div class="card" role="listitem">
+          <h3>Desigualdades interseccionais</h3>
+          <p>Mulheres negras, trans, com deficiência ou de baixa renda enfrentam desigualdades combinadas (raça, classe, orientação, etc.).</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- SETORES -->
+    <section id="setores" aria-labelledby="titulo-setores">
+      <h2 id="titulo-setores">Como a desigualdade aparece nos diferentes setores</h2>
+      <p>Exemplos de manifestações da desigualdade por ramo profissional:</p>
+
+      <div class="cards" role="list">
+        <div class="card" role="listitem">
+          <h3>Saúde</h3>
+          <p>Apesar da grande presença feminina em alguns cargos, há pouca representação em cargos de direção e diferenças salariais em especialidades.</p>
+        </div>
+
+        <div class="card" role="listitem">
+          <h3>Educação</h3>
+          <p>Professoras são maioria em níveis básicos, mas há menos mulheres em cargos de gestão e pesquisa acadêmica.</p>
+        </div>
+
+        <div class="card" role="listitem">
+          <h3>Indústria e construção</h3>
+          <p>Setores historicamente masculinos com pouca presença feminina e barreiras para ingresso e progressão.</p>
+        </div>
+
+        <div class="card" role="listitem">
+          <h3>Comércio e serviços</h3>
+          <p>Alta participação feminina em funções de referência, mas prevalência de empregos informais, com menor proteção trabalhista.</p>
+        </div>
+
+        <div class="card" role="listitem">
+          <h3>Empreendedorismo</h3>
+          <p>Mulheres empreendem em grande número, mas enfrentam mais dificuldades de acesso a crédito, redes de apoio e investimento.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- LEIS -->
+    <section id="leis" aria-labelledby="titulo-leis">
+      <h2 id="titulo-leis">Leis e direitos aplicáveis ao trabalho</h2>
+      <div class="cards" role="list">
+        <div class="card" role="listitem">
+          <h3>Igualdade salarial</h3>
+          <p>Leis e políticas que proíbem discriminação salarial por gênero e garantem remuneração igual para trabalho equivalente.</p>
+        </div>
+
+        <div class="card" role="listitem">
+          <h3>Proteção contra violência e assédio</h3>
+          <p>Legislações que punem assédio sexual e violência no ambiente de trabalho, além de medidas protetivas e canais de denúncia.</p>
+        </div>
+
+        <div class="card" role="listitem">
+          <h3>Direitos trabalhistas e licença</h3>
+          <p>Direitos relacionados a licença maternidade, estabilidade, e políticas de conciliação entre trabalho e cuidados familiares.</p>
+        </div>
+
+        <div class="card" role="listitem">
+          <h3>Promoção da diversidade</h3>
+          <p>Políticas públicas e programas privados de equidade de gênero, incentivo à diversidade e ações afirmativas em alguns contextos.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- VÍDEOS -->
+    <section id="videos" aria-labelledby="titulo-videos">
+      <h2 id="titulo-videos">Vídeos e depoimentos</h2>
+      <p>Clique nos links para abrir vídeos no YouTube com debates, campanhas e depoimentos sobre igualdade de gênero no trabalho:</p>
+
+      <div class="links-videos" role="list">
+        <a role="listitem" href="https://www.youtube.com/watch?v=7VEA7iJGy4M" target="_blank" rel="noopener">🎥 ODS 5 - Igualdade de Gênero | Observatório do Futuro | TCESP</a>
+        <a role="listitem" href="https://www.youtube.com/watch?v=DxCkS2gD1zU" target="_blank" rel="noopener">🎥 Mulheres e Equidade no Mercado de Trabalho — Debate</a>
+        <a role="listitem" href="https://www.youtube.com/watch?v=6KxxGMRmq_Q" target="_blank" rel="noopener">🎥 Como Ampliar a Diversidade de Gênero no Trabalho</a>
+      </div>
+    </section>
+
+    <!-- RECURSOS -->
+    <section id="recursos" aria-labelledby="titulo-recursos">
+      <h2 id="titulo-recursos">Recursos úteis</h2>
+      <p>Links e documentos para consulta e compartilhamento:</p>
+
+      <div class="resources">
+        <a class="btn" href="https://www.unwomen.org/" target="_blank" rel="noopener">ONU Mulheres (UN Women)</a>
+        <a class="btn" href="https://www.gov.br/pt-br/servicos" target="_blank" rel="noopener">Portal do Governo — Serviços e Leis</a>
+        <a class="btn" href="https://www.gov.br/pt-br/servicos/portal-da-mulher" target="_blank" rel="noopener">Informações e serviços para mulheres</a>
+      </div>
+
+    </section>
+  </main>
+
+  <script>
+    (function () {
+      const sections = document.querySelectorAll('main section');
+
+      function revealSections() {
+        const trigger = window.innerHeight * 0.85;
+        sections.forEach(sec => {
+          const top = sec.getBoundingClientRect().top;
+          if (top < trigger) sec.classList.add('visible');
+        });
+      }
+
+      // Ajuste para âncoras compensando o header fixo
+      const headerHeight = document.querySelector('header').offsetHeight;
+      document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+        anchor.addEventListener('click', function (e) {
+          const href = this.getAttribute('href');
+          if (!href || href === '#') return;
+          const target = document.querySelector(href);
+          if (!target) return;
+          e.preventDefault();
+          const top = target.getBoundingClientRect().top + window.pageYOffset - headerHeight - 12;
+          window.scrollTo({ top, behavior: 'smooth' });
+        });
+      });
+
+      window.addEventListener('load', revealSections);
+      window.addEventListener('resize', revealSections);
+      window.addEventListener('scroll', revealSections);
+    })();
+  </script>
+</body>
+</html>
